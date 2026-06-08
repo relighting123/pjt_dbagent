@@ -1,0 +1,28 @@
+# 사전 정의 분석 쿼리 (name → SQL)
+# i-agent가 사용자 질문에 맞는 쿼리를 선택하거나 직접 SQL을 생성합니다.
+
+queries:
+  table_overview: |
+    SELECT table_name, num_rows, last_analyzed
+    FROM user_tables
+    ORDER BY num_rows DESC NULLS LAST
+    FETCH FIRST 20 ROWS ONLY
+
+  column_info: |
+    SELECT table_name, column_name, data_type, data_length, nullable
+    FROM user_tab_columns
+    ORDER BY table_name, column_id
+
+  recent_activity: |
+    SELECT *
+    FROM (
+      SELECT * FROM your_activity_table
+      ORDER BY created_at DESC
+    )
+    WHERE ROWNUM <= 100
+
+# 쿼리 메타데이터 (LLM이 쿼리 선택 시 참고)
+descriptions:
+  table_overview: "DB 내 테이블 목록과 행 수, 최근 분석 일시"
+  column_info: "전체 테이블의 컬럼 스키마 정보"
+  recent_activity: "최근 활동/이벤트 데이터 (테이블명을 환경에 맞게 수정)"
