@@ -1,0 +1,19 @@
+# 데이터베이스 연결 설정
+# connection_string 예시:
+#   sqlite:   sqlite:///./data/sample.db
+#   postgres: postgresql://user:pass@host:5432/dbname
+#   mysql:    mysql+pymysql://user:pass@host:3306/dbname
+
+databases:
+  sample:
+    name: 샘플 DB
+    description: 로컬 SQLite 샘플 데이터베이스
+    connection_string: sqlite:///./data/sample.db
+    read_only: true
+
+  # 아래는 실제 환경에 맞게 수정하세요
+  # analytics:
+  #   name: 분석 DB
+  #   description: 사내 분석용 PostgreSQL
+  #   connection_string: postgresql://${DB_USER}:${DB_PASS}@db.internal:5432/analytics
+  #   read_only: true

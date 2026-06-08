@@ -1,0 +1,48 @@
+# 사전 정의 쿼리 레지스트리
+# agent가 사용자 질문과 매칭하여 실행합니다.
+
+queries:
+  - id: monthly_sales
+    name: 월별 매출
+    description: 월별 총 매출액과 주문 건수
+    database: sample
+    sql: |
+      SELECT
+        strftime('%Y-%m', order_date) AS month,
+        SUM(amount) AS total_sales,
+        COUNT(*) AS order_count
+      FROM orders
+      GROUP BY strftime('%Y-%m', order_date)
+      ORDER BY month
+
+  - id: top_products
+    name: 인기 상품 TOP 10
+    description: 매출 기준 상위 10개 상품
+    database: sample
+    sql: |
+      SELECT
+        p.name AS product_name,
+        c.name AS category,
+        SUM(oi.quantity * oi.unit_price) AS revenue,
+        SUM(oi.quantity) AS units_sold
+      FROM order_items oi
+      JOIN products p ON p.id = oi.product_id
+      JOIN categories c ON c.id = p.category_id
+      GROUP BY p.id
+      ORDER BY revenue DESC
+      LIMIT 10
+
+  - id: category_summary
+    name: 카테고리별 매출
+    description: 카테고리별 총 매출 및 상품 수
+    database: sample
+    sql: |
+      SELECT
+        c.name AS category,
+        COUNT(DISTINCT p.id) AS product_count,
+        COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS revenue
+      FROM categories c
+      LEFT JOIN products p ON p.category_id = c.id
+      LEFT JOIN order_items oi ON oi.product_id = p.id
+      GROUP BY c.id
+      ORDER BY revenue DESC
