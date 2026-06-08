@@ -1,0 +1,29 @@
+[project]
+name = "pjt-dbagent"
+version = "0.1.0"
+description = "Yeoro DB 기반 LangGraph 데이터 분석 i-agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "oracledb>=2.4.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+    "tabulate>=0.9",
+]
+
+[project.scripts]
+dbagent = "src.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
